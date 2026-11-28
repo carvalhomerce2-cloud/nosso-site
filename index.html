@@ -172,6 +172,10 @@ section:not(.hero)::before{content:"";display:block;width:64px;height:3px;border
 .th:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(74,38,48,.16)}
 .song{transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
 .song:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--accent) 55%,var(--line));box-shadow:0 12px 28px rgba(74,38,48,.09)}
+.song{font:inherit;width:100%;border:1px solid var(--line);cursor:pointer;text-align:left}
+.song.unavailable{cursor:default;opacity:.72}
+.song.unavailable:hover{transform:none;box-shadow:none}
+.song.active{border-color:var(--accent);box-shadow:0 10px 26px rgba(214,69,107,.16)}
 .msg,.memo,.cal,.dt,.evl{box-shadow:0 10px 30px rgba(74,38,48,.06)}
 </style>
 </head>
@@ -456,9 +460,11 @@ var FOTOS = [
   }, {passive: true});
 
   $("songs").innerHTML = C.musicas.map(function(s,i){
-    var q = encodeURIComponent(s.titulo + " " + s.artista);
-    return '<a class="song" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query='+q+'">'+
-      (s.capa ? '<img class="cv" src="' + s.capa + '" alt="">' : '<div class="n">♪</div>') + '<div><b>'+s.titulo+'</b><span>'+s.artista+'</span><em>'+s.nota+'</em></div></a>';
+    var unavailable = i !== 0 ? ' unavailable' : '';
+    var active = i === 0 ? ' active' : '';
+    var aria = i === 0 ? 'Tocar The Hills' : 'Música ainda sem áudio disponível';
+    return '<button class="song'+unavailable+active+'" type="button" data-song="'+i+'" aria-label="'+aria+'"'+(i !== 0 ? ' disabled' : '')+'>'+
+      (s.capa ? '<img class="cv" src="' + s.capa + '" alt="">' : '<div class="n">♪</div>') + '<div><b>'+s.titulo+'</b><span>'+s.artista+'</span><em>'+ (i === 0 ? s.nota : "Clique para tocar quando o áudio estiver disponível.") +'</em></div></button>';
   }).join("");
 
 
@@ -490,6 +496,19 @@ var FOTOS = [
   function setM(on){ mb.classList.toggle("on", on); mb.classList.toggle("mute", !on); }
   function playM(){ try { var r = au.play(); if (r && r.then) r.then(function(){ setM(true); }, function(){ setM(false); }); else setM(true); } catch (e) { setM(false); } }
   mb.onclick = function(){ if (au.paused) playM(); else { au.pause(); setM(false); } };
+  $("songs").addEventListener("click", function(e){
+    var card = e.target.closest("[data-song]");
+    if (!card || card.disabled) return;
+    if (+card.getAttribute("data-song") === 0) {
+      if (au.paused) {
+        mb.classList.add("show");
+        playM();
+      } else {
+        au.pause();
+        setM(false);
+      }
+    }
+  });
   $("entryBtn").onclick = function(e){
     e.stopPropagation(); $("entry").classList.add("off"); document.body.classList.remove("lock");
     mb.classList.add("show"); setM(false); playM();
