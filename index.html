@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Arthur &amp; Isley</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23d6456b' d='M32 58S5 41 5 20C5 8 17 2 26 9c3 2 5 5 6 8 1-3 3-6 6-8 9-7 21-1 21 11 0 21-27 38-27 38z'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,400&family=Lato:wght@300;400&family=Caveat:wght@500;600&display=swap">
 <style>
 :root{--bg:#fff5f3;--card:#ffffff;--ink:#4a2630;--soft:#8a5d68;--accent:#d6456b;--line:#f1d3d9;
@@ -164,6 +165,14 @@ body{font-size:1.125rem;font-weight:400}
 .env .to{bottom:6px;font-size:1.45rem}
 .env .seal{width:48px;height:48px;top:53%;font-size:1.3rem}
 footer{padding:30px 22px 50px;text-align:center;color:var(--soft);font-size:.85rem}
+section{position:relative}
+section:not(.hero)::before{content:"";display:block;width:64px;height:3px;border-radius:99px;margin:-32px auto 44px;background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:.55}
+.hero{background:radial-gradient(circle at 50% 18%,color-mix(in srgb,var(--accent) 10%,transparent),transparent 42%)}
+.th{position:relative;box-shadow:0 10px 26px rgba(74,38,48,.08);transition:transform .25s ease,box-shadow .25s ease}
+.th:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(74,38,48,.16)}
+.song{transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.song:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--accent) 55%,var(--line));box-shadow:0 12px 28px rgba(74,38,48,.09)}
+.msg,.memo,.cal,.dt,.evl{box-shadow:0 10px 30px rgba(74,38,48,.06)}
 </style>
 </head>
 <body class="lock">
@@ -275,67 +284,67 @@ footer{padding:30px 22px 50px;text-align:center;color:var(--soft);font-size:.85r
 <script>
 // ===== FOTOS DAS LEMBRANÇAS (na ordem de cadastro) =====
 var LF = [
-  "lembrancas/lf-01.jpg",
-  "lembrancas/lf-02.jpg",
-  "lembrancas/lf-03.jpg",
-  "lembrancas/lf-04.jpg",
-  "lembrancas/lf-05.jpg"
+  "lf-01.jpg",
+  "lf-02.jpg",
+  "lf-03.jpg",
+  "lf-04.jpg",
+  "lf-05.jpg"
 ];
 </script>
 <script>
 // ===== FOTOS DAS LEMBRANÇAS, parte 2 =====
 var LG = [
-  "lembrancas/lg-01.jpg",
-  "lembrancas/lg-02.jpg",
-  "lembrancas/lg-03.jpg",
-  "lembrancas/lg-04.jpg",
-  "lembrancas/lg-05.jpg",
-  "lembrancas/lg-06.jpg",
-  "lembrancas/lg-07.jpg",
-  "lembrancas/lg-08.jpg",
-  "lembrancas/lg-09.jpg",
-  "lembrancas/lg-10.jpg",
-  "lembrancas/lg-11.jpg",
-  "lembrancas/lg-12.jpg",
-  "lembrancas/lg-13.jpg",
-  "lembrancas/lg-14.jpg"
+  "lg-01.jpg",
+  "lg-02.jpg",
+  "lg-03.jpg",
+  "lg-04.jpg",
+  "lg-05.jpg",
+  "lg-06.jpg",
+  "lg-07.jpg",
+  "lg-08.jpg",
+  "lg-09.jpg",
+  "lg-10.jpg",
+  "lg-11.jpg",
+  "lg-12.jpg",
+  "lg-13.jpg",
+  "lg-14.jpg"
 ];
 </script>
 <script>
 // ===== MINIATURAS DO FUNDO DA CAPA (só eu e ela) =====
 var BG = [
-  "fundo/fundo-01.jpg",
-  "fundo/fundo-02.jpg",
-  "fundo/fundo-03.jpg",
-  "fundo/fundo-04.jpg",
-  "fundo/fundo-05.jpg",
-  "fundo/fundo-06.jpg",
-  "fundo/fundo-07.jpg",
-  "fundo/fundo-08.jpg",
-  "fundo/fundo-09.jpg"
+  "fundo-01.jpg",
+  "fundo-02.jpg",
+  "fundo-03.jpg",
+  "fundo-04.jpg",
+  "fundo-05.jpg",
+  "fundo-06.jpg",
+  "fundo-07.jpg",
+  "fundo-08.jpg",
+  "fundo-09.jpg"
 ];
 </script>
 <script>
 // ===== FOTO DA LEMBRANÇA (loja) =====
 var LH = [
-  "lembrancas/lh-01.jpg"
+  "lh-01.jpg"
 ];
 </script>
 <script>
 // ===== FOTOS NOVAS DO FUNDO DA CAPA =====
 var BG2 = [
-  "fundo/fundo-extra-01.jpg",
-  "fundo/fundo-extra-02.jpg"
+  "fundo-extra-01.jpg",
+  "fundo-extra-02.jpg"
 ];
 // ===== MÚSICA DO SITE (trecho 3:39 a 3:50) =====
-var MUSICA = "musica/the-hills-trecho.mp3";
+var MUSICA = "the-hills-trecho.mp3";
 </script>
 <script>
 // ===== CAPAS DAS MÚSICAS: 0 The Hills, 1 Roberto Carlos, 2 Alceu Valença =====
 var SC = [
-  "capas/capa-01.jpg",
-  "capas/capa-02.jpg",
-  "capas/capa-03.jpg"
+  "capa-01.jpg",
+  "capa-02.jpg",
+  "capa-03.jpg"
 ];
 </script>
 <script>
@@ -391,11 +400,11 @@ var CONFIG = {
 <script>
 // ===== FOTOS DO ÁLBUM (na ordem em que aparecem) =====
 var FOTOS = [
-  "fotos/album-01.jpg",
-  "fotos/album-02.jpg",
-  "fotos/album-03.jpg",
-  "fotos/album-04.jpg",
-  "fotos/album-05.jpg"
+  "album-01.jpg",
+  "album-02.jpg",
+  "album-03.jpg",
+  "album-04.jpg",
+  "album-05.jpg"
 ];
 </script>
 <script>
