@@ -329,7 +329,8 @@ var BG = [
 <script>
 // ===== FOTO DA LEMBRANÇA (loja) =====
 var LH = [
-  "lh-01.jpg"
+  "lh-01.jpg",
+  "lh-02.jpg"
 ];
 </script>
 <script>
@@ -355,7 +356,7 @@ var CONFIG = {
   nome1: "Arthur",
   nome2: "Isley",
   inicio: "2025-02-11T00:00:00",   // data e hora do início do namoro
-  mensagem: "Meu amor, desde aquela noite de Natal na pracinha, a minha vida ficou mais bonita. Cada dia ao seu lado me ensina o que é carinho de verdade, e eu sou muito grato por ter você. Fiz esse cantinho com todo o meu amor, pra guardar a nossa história e tudo o que ainda vamos viver juntos. Te amo, minha princesa. ♥  — Arthur",
+  mensagem: "Meu amor, desde aquela noite de Natal na pracinha, a minha vida ficou mais bonita. Cada dia ao seu lado me ensina o que é carinho de verdade, e eu sou muito grato por ter você. Fiz esse cantinho com todo o meu amor, pra guardar a nossa história e tudo o que ainda vamos viver juntos. Eu te amo, minha princesa. ♥  — Arthur",
   // Lembranças com foto ("Você lembra desse dia?"): iso é opcional, data também
   lembrancas: [
     {foto: LF[0], iso: "2025-03-28", titulo: "Nossa primeira foto na sua casa", texto: "Quando a gente ainda usava a xuxinha. ♥"},
@@ -376,7 +377,8 @@ var CONFIG = {
     {foto: LG[11], titulo: "O aniversário da Maria Cecília", texto: "A gente comemorando em Padre Marcos. ♥"},
     {foto: LG[12], titulo: "A gente curtindo no seu quarto", texto: "Curtindo juntos. ♥"},
     {foto: LG[13], titulo: "Jaicós Race", texto: "A gente em Jaicós, vendo o Jaicós Race. ♥"},
-    {foto: LH[0], iso: "2026-11-27", titulo: "A gente em Picos", texto: "Comprando roupa juntos. ♥"}
+    {foto: LH[0], iso: "2026-11-27", titulo: "A gente em Picos", texto: "Comprando roupa juntos. ♥"},
+    {foto: LH[1], iso: "2026-11-28", titulo: "A gente no Caboclo", texto: "No evento da Ultralink. ♥"}
   ],
   momentos: [
     {iso: "2024-12-14", foto: "", data: "14 de dezembro de 2024", titulo: "Quando a gente se conheceu", texto: "O dia em que nossos caminhos se cruzaram."},
@@ -432,7 +434,7 @@ var FOTOS = [
   }).join("");
 
   // Álbum de fotos
-  FOTOS = FOTOS.concat([LF[0], LF[1], LG[1], LG[12], LH[0]]);
+  FOTOS = FOTOS.concat([LF[0], LF[1], LG[1], LG[12], LH[0], LH[1]]);
   var gridEl = $("grid"), vw = $("viewer"), vi = $("vimg"), cur = 0, sx = null;
   gridEl.innerHTML = FOTOS.map(function(src, i){
     return '<button class="th" data-i="' + i + '" aria-label="Foto ' + (i + 1) + '"><img src="' + src + '" alt=""></button>';
@@ -523,7 +525,7 @@ var FOTOS = [
   // Mensagem do dia (muda todo dia, sozinha)
   var da = ["Você é a melhor parte dos meus dias.", "Seu sorriso ilumina tudo ao meu redor.", "Eu me sinto muito sortudo por ter você.", "Com você, até o dia mais comum vira especial.", "Você é o meu lugar favorito no mundo.", "Só de pensar em você, o meu dia melhora.", "Ter você é o meu maior presente.", "O seu abraço é o meu cantinho de paz.", "Você transformou a minha vida de um jeito lindo.", "Eu agradeço todos os dias por você existir.", "Cada detalhe seu me encanta."];
   var db = ["Que o seu dia seja leve e cheio de coisas boas.", "Que nada tire o seu sorriso hoje.", "Que hoje você se sinta tão amada quanto merece.", "Lembre-se de que você é capaz de tudo.", "Respira fundo e confia: vai dar tudo certo.", "Hoje eu só queria te dar um abraço apertado.", "Não esqueça de beber água e de sorrir.", "Você merece o melhor, sempre.", "Estou torcendo por você em tudo.", "Que hoje seja um dia especial pra você.", "Pode contar comigo pra tudo.", "Cuide de você, porque você é muito importante pra mim.", "Estou aqui com você, sempre."];
-  var dc = ["Te amo, minha princesa. ♥", "Com todo o meu amor. ♥", "Meu coração é seu. ♥", "Tenha um dia lindo, meu amor. ♥", "Sempre seu. ♥", "Te amo mais a cada dia. ♥", "Um beijo, minha vida. ♥"];
+  var dc = ["Eu te amo, minha princesa. ♥", "Com todo o meu amor. ♥", "Meu coração é seu. ♥", "Tenha um dia lindo, meu amor. ♥", "Sempre seu. ♥", "Eu te amo mais a cada dia. ♥", "Um beijo, minha vida. ♥"];
   var dn = -dd(new Date(start.getFullYear(), start.getMonth(), start.getDate()));
   if (dn < 0) dn = 0;
   $("diaM").textContent = da[dn % 11] + " " + db[dn % 13] + " " + dc[dn % 7];
@@ -532,7 +534,7 @@ var FOTOS = [
   // Mesversário: uma mensagem diferente a cada mês, automaticamente
   var ab = ["Cada mês ao seu lado", "Mais um mês de nós dois", "Passou rápido, e foi lindo", "Olhando pra trás eu sorrio", "Com você, o tempo voa", "Mais um capítulo nosso", "Meu mês favorito, de novo", "Hoje o coração está em festa"];
   var md = ["e eu continuo escolhendo você todos os dias.", "e cada dia ao seu lado ainda parece o primeiro.", "e eu agradeço por ter você na minha vida.", "e ainda tenho muito amor pra te dar.", "e você faz o meu mundo ficar mais leve.", "e eu só quero mais memórias com você.", "e você continua sendo o meu lugar favorito.", "e o meu sorriso favorito continua sendo o seu.", "e eu me apaixono de novo por você."];
-  var fn = ["Te amo, meu amor. ♥", "Obrigado por ser você, minha princesa. ♥", "E vem mais por aí, minha vida. ♥", "Sempre juntos, amor. ♥", "Sou muito feliz com você, princesa. ♥", "Pode contar comigo, sempre, minha vida. ♥", "Que sorte a minha, meu amor. ♥"];
+  var fn = ["Eu te amo, meu amor. ♥", "Obrigado por ser você, minha princesa. ♥", "E vem mais por aí, minha vida. ♥", "Sempre juntos, amor. ♥", "Sou muito feliz com você, princesa. ♥", "Pode contar comigo, sempre, minha vida. ♥", "Que sorte a minha, meu amor. ♥"];
   var n = (today.getFullYear() - start.getFullYear()) * 12 + today.getMonth() - start.getMonth() - (today.getDate() < start.getDate() ? 1 : 0);
   var isDay = today.getDate() === start.getDate();
   if (n >= 1) {
